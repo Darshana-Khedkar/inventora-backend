@@ -35,8 +35,10 @@ app.use('/api/orders', orderRoutes);
 const adminRoutes = require('./routes/adminRoutes');
 app.use('/api/admin', adminRoutes);
 
+app.get("/health", (req, res) => {
+  res.status(200).json({ status: "OK" });
+});
 
-// Basic Route
 app.get('/', (req, res) => {
   console.log('###############################')
   res.send('Inventora API is running...');
